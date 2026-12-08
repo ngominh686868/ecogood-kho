@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ECOGOOD · Kho & Công nợ</title>
+<meta name="theme-color" content="#16302A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%235E7F34%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2218%22 text-anchor=%22middle%22 fill=%22%2316302A%22 font-family=%22Arial%22 font-weight=%22bold%22%3EE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F1E8; --card:#FFFDF8; --ink:#16302A; --ink2:#4A5D57; --muted:#8A968F; --line:#E4DDCD;
+  --matcha:#5E7F34; --matcha-soft:#E8EFD9; --coffee:#7A4E2D; --coffee-soft:#F1E6DA;
+  --amber:#B87418; --amber-soft:#FBEBD2; --red:#A8352A; --red-soft:#F7DDD8; --sky:#2F6A80; --sky-soft:#DDECF1;
+  --r:14px; --shadow:0 1px 0 rgba(22,48,42,.04),0 6px 20px -12px rgba(22,48,42,.25);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+.num{font-variant-numeric:tabular-nums}
+.serif{font-family:Fraunces,Georgia,serif;letter-spacing:-.01em}
+a{color:var(--matcha)}
+/* layout */
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+.side{background:var(--ink);color:#E9EFE8;padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 10px 22px}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#8DB255,#5E7F34);display:grid;place-items:center;font-weight:700;color:#16302A}
+.brand b{display:block;font-size:15px;letter-spacing:.06em}
+.brand small{color:#9FB2A8;font-size:12px}
+.nav-btn{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border:0;background:transparent;color:#C9D6CF;border-radius:10px;cursor:pointer;text-align:left;font-weight:500}
+.nav-btn svg{width:19px;height:19px;flex:none;opacity:.85}
+.nav-btn:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav-btn.on{background:#24453C;color:#fff}
+.nav-btn .dot{margin-left:auto;background:var(--amber);color:#fff;font-size:11px;border-radius:99px;padding:1px 7px}
+.side-foot{margin-top:auto;font-size:12px;color:#8FA59B;padding:10px 12px;line-height:1.5}
+.side-foot .status{display:flex;align-items:center;gap:7px}
+.side-foot .status i{width:8px;height:8px;border-radius:50%;background:#7B8B84;display:inline-block}
+.side-foot .status.ok i{background:#8DB255}
+.side-foot .status.demo i{background:var(--amber)}
+main{padding:26px 34px 120px;max-width:1240px;width:100%}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.top h1{margin:0;font-size:28px;font-weight:600}
+.top p{margin:4px 0 0;color:var(--ink2)}
+.top-actions{display:flex;gap:8px;align-items:center}
+/* buttons */
+.btn{border:1px solid var(--line);background:var(--card);padding:9px 14px;border-radius:10px;cursor:pointer;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.btn:hover{border-color:#CFC6B2}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.primary:hover{background:#21443B}
+.btn.green{background:var(--matcha);border-color:var(--matcha);color:#fff}
+.btn.ghost{background:transparent;border-color:transparent}
+.btn.sm{padding:6px 10px;font-size:13px;border-radius:8px}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn svg{width:16px;height:16px}
+/* cards */
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 12px;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card h3 small{font-weight:500;color:var(--muted);font-size:12.5px}
+.kpi .label{font-size:12.5px;color:var(--ink2);font-weight:500;text-transform:uppercase;letter-spacing:.05em}
+.kpi .value{font-size:28px;margin-top:6px;font-weight:600;line-height:1.1}
+.kpi .sub{font-size:13px;color:var(--muted);margin-top:6px}
+.hero{background:var(--ink);color:#F1F5EF;border:0;position:relative;overflow:hidden}
+.hero .label{color:#A9BDB3}
+.hero .value{font-size:40px}
+.span2{grid-column:span 2}
+.hero .sub{color:#A9BDB3}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#8DB25544,transparent 70%)}
+.split{display:flex;height:10px;border-radius:99px;overflow:hidden;background:#2B4A41;margin-top:16px}
+.split span{display:block;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:#C7D5CE}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:0}
+.setup{background:linear-gradient(120deg,#FBF3DF,#F4EBD3);border-color:#EADBB5}
+.bar{height:8px;background:#EADFC6;border-radius:99px;overflow:hidden;margin:10px 0 8px}
+.bar>span{display:block;height:100%;background:var(--coffee);border-radius:99px;transition:width .4s}
+/* lists */
+.alerts{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto}
+.alert{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:#FAF7F0;border:1px solid var(--line)}
+.alert .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none;font-size:14px;font-weight:700}
+.alert b{display:block;font-size:14px;font-weight:600}
+.alert span{font-size:13px;color:var(--ink2)}
+.t-red .ic{background:var(--red-soft);color:var(--red)} .t-amber .ic{background:var(--amber-soft);color:var(--amber)}
+.t-sky .ic{background:var(--sky-soft);color:var(--sky)} .t-green .ic{background:var(--matcha-soft);color:var(--matcha)}
+.hbar{display:grid;grid-template-columns:130px 1fr 110px;gap:10px;align-items:center;font-size:13.5px;margin:9px 0}
+.hbar .track{height:10px;background:#EFE9DC;border-radius:99px;overflow:hidden}
+.hbar .track span{display:block;height:100%;background:var(--matcha);border-radius:99px}
+.hbar .v{text-align:right;color:var(--ink2)}
+.empty{color:var(--muted);font-size:14px;padding:14px 4px;text-align:center}
+/* badges */
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.b-red{background:var(--red-soft);color:var(--red)} .b-amber{background:var(--amber-soft);color:var(--amber)}
+.b-grey{background:#EDEAE2;color:#6E7772} .b-green{background:var(--matcha-soft);color:var(--matcha)} .b-sky{background:var(--sky-soft);color:var(--sky)}
+.b-coffee{background:var(--coffee-soft);color:var(--coffee)}
+/* table */
+.tbl-wrap{overflow:auto;border-radius:var(--r);border:1px solid var(--line);background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{position:sticky;top:0;background:#F0EBDF;text-align:left;font-weight:600;font-size:12.5px;color:var(--ink2);padding:10px 12px;white-space:nowrap;z-index:1}
+td{padding:10px 12px;border-top:1px solid #EEE8DA;vertical-align:middle}
+td.r,th.r{text-align:right}
+tr:hover td{background:#FBF8F1}
+.pname b{display:block;font-weight:600}
+.pname small{color:var(--muted)}
+.loc{display:inline-block;min-width:54px;text-align:right}
+/* toolbar */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.search{flex:1;min-width:200px;position:relative}
+.search input{width:100%;padding:10px 12px 10px 36px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.search svg{position:absolute;left:11px;top:11px;width:17px;height:17px;color:var(--muted)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer;font-weight:500}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* forms */
+.form{display:grid;gap:14px}
+.row{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--ink2)}
+label.f small{font-weight:400;color:var(--muted)}
+input.in,select.in,textarea.in{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;font-weight:500;color:var(--ink);min-height:40px}
+input.in:focus,select.in:focus,textarea.in:focus{outline:2px solid #B9CF96;border-color:#9DB874}
+input.in.dirty{background:#FFF7DD;border-color:#E6C770}
+.lines{display:flex;flex-direction:column;gap:8px}
+.line{display:grid;gap:8px;align-items:start;padding:10px;border:1px dashed var(--line);border-radius:10px;background:#FCFAF4}
+.line .x{align-self:center;border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:20px;line-height:1;padding:6px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:8px 12px;cursor:pointer;font-weight:600;font-size:13px;color:var(--ink2)}
+.seg button.on{background:var(--ink);color:#fff}
+.hint{font-size:13px;color:var(--ink2);background:#F3EFE4;border-radius:10px;padding:10px 12px}
+/* opening stock */
+.op-group{margin:22px 0 10px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--coffee)}
+.op-card{display:grid;grid-template-columns:minmax(200px,1.6fr) repeat(3,minmax(84px,.7fr)) minmax(110px,.9fr) minmax(130px,.9fr) auto;gap:10px;align-items:center;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+.op-card.done{border-left:4px solid var(--matcha)}
+.op-card .lab{display:none;font-size:11px;color:var(--muted);font-weight:600}
+.op-head{display:grid;grid-template-columns:minmax(200px,1.6fr) repeat(3,minmax(84px,.7fr)) minmax(110px,.9fr) minmax(130px,.9fr) auto;gap:10px;padding:0 14px;font-size:12px;color:var(--muted);font-weight:600}
+.savebar{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:var(--ink);color:#fff;padding:10px 10px 10px 18px;border-radius:14px;display:flex;align-items:center;gap:14px;box-shadow:0 12px 30px -10px rgba(0,0,0,.45);z-index:40}
+/* shipments */
+.ship{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:10px;overflow:hidden}
+.ship-h{display:flex;gap:12px;align-items:center;padding:12px 14px;cursor:pointer;flex-wrap:wrap}
+.ship-h .route{font-weight:700}
+.ship-b{border-top:1px solid var(--line);padding:12px 14px;background:#FCFAF4;display:none}
+.ship.open .ship-b{display:block}
+/* modal + toast */
+.modal-bg{position:fixed;inset:0;background:rgba(22,48,42,.45);display:none;align-items:flex-start;justify-content:center;padding:40px 16px;z-index:50;overflow:auto}
+.modal-bg.on{display:flex}
+.modal{background:var(--paper);border-radius:18px;max-width:880px;width:100%;padding:22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.modal h2{margin:0 0 4px;font-size:22px}
+.toast{position:fixed;top:18px;right:18px;z-index:60;display:flex;flex-direction:column;gap:8px}
+.toast div{background:var(--ink);color:#fff;padding:11px 16px;border-radius:11px;font-size:14px;box-shadow:var(--shadow);max-width:360px;animation:tin .25s}
+.toast div.err{background:var(--red)}
+@keyframes tin{from{opacity:0;transform:translateY(-6px)}}
+.loading{position:fixed;top:0;left:0;right:0;height:3px;z-index:70;overflow:hidden;display:none}
+.loading.on{display:block}
+.loading::before{content:"";position:absolute;height:100%;width:40%;background:var(--matcha);animation:ld 1s infinite ease-in-out}
+@keyframes ld{from{left:-40%}to{left:100%}}
+.demo-banner{background:var(--amber-soft);border:1px solid #EBCB93;color:#7A4E10;padding:10px 14px;border-radius:12px;margin-bottom:18px;font-size:14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.muted{color:var(--muted)} .ink2{color:var(--ink2)}
+.mt{margin-top:16px} .mb0{margin-bottom:0}
+.flex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+.mobile-nav{display:none}
+.hide{display:none!important}
+.welcome{max-width:560px;margin:8vh auto;text-align:center}
+.welcome .brand-mark{width:56px;height:56px;margin:0 auto 18px;font-size:22px;border-radius:16px}
+.welcome h1{font-size:32px;margin:0 0 8px}
+.steps{text-align:left;margin:22px 0;display:grid;gap:10px}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.steps b{color:var(--coffee);margin-right:6px}
+/* responsive */
+@media (max-width:1100px){.g4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){
+  .app{grid-template-columns:1fr}
+  .side{display:none}
+  main{padding:18px 14px 110px}
+  .top h1{font-size:23px}
+  .g3,.g2{grid-template-columns:1fr!important}
+  .span2{grid-column:auto}
+  .mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--ink);z-index:45;padding:6px 4px calc(6px + env(safe-area-inset-bottom));overflow-x:auto;gap:2px}
+  .mobile-nav button{flex:1 0 auto;min-width:64px;border:0;background:transparent;color:#AFC1B8;font-size:10.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px;border-radius:9px}
+  .mobile-nav button.on{color:#fff;background:#24453C}
+  .mobile-nav svg{width:20px;height:20px}
+  .op-head{display:none}
+  .op-card{grid-template-columns:repeat(3,1fr);}
+  .op-card .pn{grid-column:1/-1}
+  .op-card .lab{display:block}
+  .op-card .wide{grid-column:span 3}
+  .savebar{bottom:76px;width:calc(100% - 24px);justify-content:space-between}
+  .hbar{grid-template-columns:96px 1fr 84px}
+  .hide-m{display:none}
+  .hero .value{font-size:34px}
+}
+@media (max-width:520px){.g4{grid-template-columns:1fr 1fr}.kpi .value{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="loading" id="loading"></div>
+<div class="toast" id="toast"></div>
+
+<div class="app" id="app">
+  <aside class="side" id="side"></aside>
+  <main id="main"></main>
+</div>
+<nav class="mobile-nav" id="mnav"></nav>
+
+<div class="modal-bg" id="modalBg"><div class="modal" id="modal"></div></div>
+
+<script>
+/* ============================================================
+   ECOGOOD · Bảng điều khiển tồn kho
+   Trang tĩnh. Dữ liệu đọc/ghi qua Apps Script gắn với Google Sheet.
+   URL web app và PIN lưu trong trình duyệt này, không nằm trong code.
+   ============================================================ */
+const ICONS = {
+  home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  box:'<path d="M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8"/>',
+  clip:'<path d="M9 4h6v3H9zM7 5H5v16h14V5h-2M8 12h8M8 16h5"/>',
+  swap:'<path d="M4 7h13l-3-3M20 17H7l3 3"/>',
+  truck:'<path d="M3 6h11v10H3zM14 9h4l3 3v4h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>',
+  doc:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>',
+  cash:'<path d="M3 7h18v10H3zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 10v4M18 10v4"/>',
+  gear:'<path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  refresh:'<path d="M20 11a8 8 0 0 0-14.9-3.9L3 9M4 13a8 8 0 0 0 14.9 3.9L21 15M3 4v5h5M21 20v-5h-5"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  sheet:'<path d="M4 3h16v18H4zM4 9h16M4 15h16M10 3v18"/>'
+};
+const ic = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg>`;
+
+const PAGES = [
+  {id:'home', name:'Tổng quan', short:'Tổng quan', icon:'home'},
+  {id:'stock', name:'Tồn kho', short:'Tồn kho', icon:'box'},
+  {id:'opening', name:'Kiểm kê đầu kỳ', short:'Kiểm kê', icon:'clip'},
+  {id:'moves', name:'Nhập / Xuất kho', short:'Nhập xuất', icon:'swap'},
+  {id:'transfer', name:'Chuyển kho VN → PH', short:'Chuyển kho', icon:'truck'},
+  {id:'invoice', name:'Invoice', short:'Invoice', icon:'doc'},
+  {id:'payment', name:'Thu tiền', short:'Thu tiền', icon:'cash'},
+  {id:'settings', name:'Cài đặt', short:'Cài đặt', icon:'gear'}
+];
+
+/* ---------------- storage (an toàn khi trình duyệt chặn) ---------------- */
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('ecogood.'+k); return v===null? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('ecogood.'+k, JSON.stringify(v)); }catch(e){} }
+};
+
+const S = {
+  cfg: store.get('cfg', {url:'', pin:''}),
+  page: (location.hash||'#home').slice(1),
+  data: null, demo: false, busy: false,
+  ui: { stockGroup:'Tất cả', stockQ:'', stockAlert:false, invFilter:'Còn nợ', opDirty:{}, opQ:'' },
+  draft: {}
+};
+if(!PAGES.find(p=>p.id===S.page)) S.page='home';
+
+/* ---------------- tiện ích ---------------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N = v => { const n = Number(v); return isFinite(n)? n : 0; };
+const fmt = (v, d=2) => N(v).toLocaleString('vi-VN',{maximumFractionDigits:d});
+const fmt0 = v => Math.round(N(v)).toLocaleString('vi-VN');
+const money = (v, cur) => cur==='VND' ? fmt0(v)+' ₫' : fmt(v,2)+' '+(cur||'');
+const compactVND = v => { v=N(v); const a=Math.abs(v);
+  if(a>=1e9) return fmt(v/1e9,2)+' tỷ'; if(a>=1e6) return fmt(v/1e6,1)+' tr'; if(a>=1e3) return fmt(v/1e3,0)+'k'; return fmt0(v); };
+const today = () => { const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+const dvn = s => { if(!s) return ''; const m=String(s).match(/^(\d{4})-(\d{2})-(\d{2})/); return m? `${m[3]}/${m[2]}/${m[1]}` : esc(s); };
+const daysBetween = (a,b) => Math.round((new Date(b)-new Date(a))/86400000);
+const groupBy = (arr,f) => arr.reduce((m,x)=>{const k=f(x);(m[k]=m[k]||[]).push(x);return m;},{});
+
+function toast(msg, err){
+  const el=document.createElement('div'); el.className=err?'err':''; el.textContent=msg;
+  $('#toast').appendChild(el); setTimeout(()=>el.remove(), err?6000:3200);
+}
+function setBusy(b){ S.busy=b; $('#loading').classList.toggle('on',b); document.querySelectorAll('[data-save]').forEach(x=>x.disabled=b); }
+
+/* ---------------- API ---------------- */
+async function api(action, data){
+  if(S.demo){ toast('Đang xem dữ liệu mẫu, chưa lưu. Vào Cài đặt để kết nối Google Sheet.'); return null; }
+  if(!S.cfg.url) throw new Error('Chưa kết nối. Vào Cài đặt để dán link Apps Script.');
+  setBusy(true);
+  try{
+    const res = await fetch(S.cfg.url, {method:'POST', body: JSON.stringify({pin:S.cfg.pin, action, data})});
+    const txt = await res.text();
+    let j; try{ j = JSON.parse(txt); }catch(e){ throw new Error('Apps Script không trả về dữ liệu. Kiểm tra quyền truy cập "Bất kỳ ai" khi triển khai.'); }
+    if(!j.ok) throw new Error(j.error||'Lỗi không rõ');
+    if(j.data){ S.data=j.data; store.set('cache', {at:Date.now(), data:j.data}); }
+    return j;
+  } finally { setBusy(false); }
+}
+async function load(){
+  try{ await api('load'); render(); }
+  catch(e){ toast(e.message, true); render(); }
+}
+async function save(action, data, after){
+  try{
+    const j = await api(action, data);
+    if(j){ toast(j.message||'Đã lưu'); if(after) after(); render(); }
+  }catch(e){ toast(e.message, true); }
+}
+
+/* ---------------- dữ liệu suy ra cho giao diện ---------------- */
+function D(){ return S.data; }
+function products(){ return D().danhMuc||[]; }
+function prod(ma){ return products().find(p=>p.ma===ma) || {}; }
+function stockOf(ma){ return (D().tonKho||[]).find(r=>r.ma===ma) || {}; }
+function alertTone(cb){ if(!cb) return ''; if(/Bán vượt/.test(cb)) return 'b-red'; if(/Thiếu/.test(cb)) return 'b-amber'; return 'b-grey'; }
+
+function computeAlerts(){
+  const d=D(), out=[], t=today(), warn=N(d.settings.canhBaoHSD)||60;
+  (d.tonKho||[]).forEach(r=>{
+    if(/Bán vượt/.test(r.canhBao)) out.push({tone:'red',ic:'!',t:`${r.ten}: đã hứa giao nhiều hơn tồn`,s:`Khả dụng ${fmt(r.khaDung)} ${r.dvt}. Kiểm tra lại invoice chưa giao.`,go:'stock',p:0});
+    else if(/Thiếu ở PH/.test(r.canhBao)) out.push({tone:'amber',ic:'↓',t:`${r.ten}: sắp thiếu ở PH`,s:`PH + đang đi ${fmt(N(r.ph)+N(r.dangDi))} / tối thiểu ${fmt(r.minPH)} ${r.dvt}`,go:'transfer',p:1});
+    else if(/Thiếu ở VN/.test(r.canhBao)) out.push({tone:'amber',ic:'↓',t:`${r.ten}: sắp thiếu ở VN`,s:`Tồn VN ${fmt(r.vn)} / tối thiểu ${fmt(r.minVN)} ${r.dvt}`,go:'moves',p:2});
+  });
+  (d.invoices||[]).filter(i=>N(i.quaHan)>0 && N(i.conPhaiThu)>0).forEach(i=>
+    out.push({tone:'red',ic:'₫',t:`${i.soInv} quá hạn ${i.quaHan} ngày`,s:`${i.khach||''} còn nợ ${money(i.conPhaiThu,i.tienTe)}`,go:'invoice',p:0}));
+  const ships = groupBy((d.chuyenKho||[]).filter(r=>r.trangThai==='Đang đi'), r=>r.maChuyen);
+  Object.entries(ships).forEach(([k,rows])=>{ const eta=rows[0].eta;
+    if(eta && eta<t) out.push({tone:'sky',ic:'⏱',t:`Chuyến ${k} trễ ${daysBetween(eta,t)} ngày`,s:`Dự kiến đến ${dvn(eta)}. Đã nhận hàng chưa?`,go:'transfer',p:1}); });
+  lots().filter(l=>l.days<=warn).forEach(l=>
+    out.push({tone:l.days<0?'red':'amber',ic:'⌛',t:`${l.ten}${l.lo?' lô '+l.lo:''}: ${l.days<0?'đã hết hạn':'còn '+l.days+' ngày'}`,s:`HSD ${dvn(l.hsd)} · ${l.kho} · ${fmt(l.sl)} ${l.dvt}`,go:'stock',p:l.days<0?0:2}));
+  return out.sort((a,b)=>a.p-b.p);
+}
+function lots(){
+  const d=D(), t=today(), out=[];
+  (d.tonDauKy||[]).filter(r=>r.hsd && N(r.sl)>0).forEach(r=>out.push({ma:r.ma,ten:prod(r.ma).ten||r.ma,dvt:prod(r.ma).dvt||'',lo:r.lo,hsd:r.hsd,kho:r.kho,sl:r.sl,days:daysBetween(t,r.hsd)}));
+  (d.phieuKho||[]).filter(r=>r.hsd && N(r.slTangGiam)>0).forEach(r=>out.push({ma:r.ma,ten:prod(r.ma).ten||r.ma,dvt:prod(r.ma).dvt||'',lo:r.lo,hsd:r.hsd,kho:r.kho,sl:r.sl,days:daysBetween(t,r.hsd)}));
+  // chỉ giữ lô của mã còn tồn
+  return out.filter(l=>N(stockOf(l.ma).tong)>0).sort((a,b)=>a.days-b.days);
+}
+function valueByLocation(){
+  let vn=0,ph=0,dd=0;
+  (D().tonKho||[]).forEach(r=>{ const g=N(r.giaVon), c=N(r.cpChuyen); vn+=N(r.vn)*g; ph+=N(r.ph)*(g+c); dd+=N(r.dangDi)*(g+c); });
+  return {vn,ph,dd};
+}
+
+/* ---------------- khung trang ---------------- */
+function renderNav(){
+  const alerts = S.data ? computeAlerts().length : 0;
+  const opMissing = S.data ? N(S.data.tongQuan.dongDauKyThieu) : 0;
+  $('#side').innerHTML = `
+    <div class="brand"><div class="brand-mark">E</div><div><b>ECOGOOD</b><small>Kho & công nợ</small></div></div>
+    ${PAGES.map(p=>`<button class="nav-btn ${S.page===p.id?'on':''}" onclick="go('${p.id}')">${ic(p.icon)}<span>${p.name}</span>
+      ${p.id==='home'&&alerts?`<span class="dot">${alerts}</span>`:''}${p.id==='opening'&&opMissing?`<span class="dot">${opMissing}</span>`:''}</button>`).join('')}
+    <div class="side-foot">
+      <div class="status ${S.demo?'demo':(S.data?'ok':'')}"><i></i>${S.demo?'Dữ liệu mẫu':(S.data?'Đã kết nối':'Chưa kết nối')}</div>
+      ${S.data&&!S.demo?`<div>${esc(S.data.spreadsheetName||'')}</div><div>Cập nhật ${esc((S.data.serverTime||'').replace('T',' ').slice(0,16))}</div>`:''}
+    </div>`;
+  $('#mnav').innerHTML = PAGES.map(p=>`<button class="${S.page===p.id?'on':''}" onclick="go('${p.id}')">${ic(p.icon)}${p.short}</button>`).join('');
+}
+function go(p){ S.page=p; location.hash=p; render(); window.scrollTo(0,0); }
+window.addEventListener('hashchange',()=>{ const p=location.hash.slice(1); if(p!==S.page && PAGES.find(x=>x.id===p)){S.page=p;render();} });
+
+function header(title, sub, actions=''){
+  return `<div class="top"><div><h1 class="serif">${title}</h1>${sub?`<p>${sub}</p>`:''}</div>
+    <div class="top-actions">${actions}${S.data&&!S.demo?`<button class="btn" onclick="load()" title="Tải lại">${ic('refresh')}<span class="hide-m">Tải lại</span></button>`:''}</div></div>
+    ${S.demo?`<div class="demo-banner"><span>Đang xem <b>dữ liệu mẫu</b>. Số liệu thật sẽ hiện khi kết nối Google Sheet.</span><button class="btn sm" onclick="go('settings')">Kết nối ngay</button></div>`:''}`;
+}
+
+function render(){
+  renderNav();
+  const m=$('#main');
+  if(!S.data && S.page!=='settings'){ m.innerHTML = welcome(); return; }
+  const fn = {home:pageHome, stock:pageStock, opening:pageOpening, moves:pageMoves, transfer:pageTransfer, invoice:pageInvoice, payment:pagePayment, settings:pageSettings}[S.page];
+  m.innerHTML = fn();
+  if(fn.after) fn.after();
+}
+
+function welcome(){
+  return `<div class="welcome">
+    <div class="brand-mark">E</div>
+    <h1 class="serif">Bảng điều khiển kho ECOGOOD</h1>
+    <p class="ink2">Tồn kho Việt Nam, Philippines và hàng đang đi biển. Invoice, công nợ và tiền về, cập nhật thẳng vào Google Sheet.</p>
+    <div class="steps">
+      <div><b>1.</b> Mở Google Sheet ECOGOOD, vào Tiện ích mở rộng › Apps Script, dán mã Code.gs và triển khai ứng dụng web.</div>
+      <div><b>2.</b> Dán link ứng dụng web và mã PIN vào trang Cài đặt.</div>
+      <div><b>3.</b> Bắt đầu bằng Kiểm kê đầu kỳ: nhập số tồn thực tế của từng mã.</div>
+    </div>
+    <div class="flex" style="justify-content:center">
+      <button class="btn primary" onclick="go('settings')">${ic('gear')} Kết nối Google Sheet</button>
+      <button class="btn" onclick="startDemo()">Xem thử với dữ liệu mẫu</button>
+    </div></div>`;
+}
+
+/* ---------------- 1. Tổng quan ---------------- */
+function pageHome(){
+  const d=D(), tq=d.tongQuan, loc=valueByLocation(), tot=loc.vn+loc.ph+loc.dd || 1;
+  const total = (d.tonDauKy||[]).length, missing=N(tq.dongDauKyThieu), done=total-missing;
+  const alerts = computeAlerts();
+  const cn = tq.congNo.filter(c=>c.tienTe==='PHP' || N(c.conPhaiThu)!==0);
+  const overdueAll = tq.congNo.reduce((s,c)=>s+(N(c.quaHan)>0?1:0),0);
+  const open = Object.keys(groupBy((d.chuyenKho||[]).filter(r=>r.trangThai==='Đang đi'),r=>r.maChuyen)).length;
+  const byGroup = Object.entries(groupBy(d.tonKho||[], r=>r.nhom||'Khác')).map(([g,rows])=>({g, v:rows.reduce((s,r)=>s+N(r.giaTri),0), n:rows.filter(r=>N(r.tong)>0).length})).sort((a,b)=>b.v-a.v);
+  const maxG = Math.max(1,...byGroup.map(x=>x.v));
+  const ngay = new Date().toLocaleDateString('vi-VN',{weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  return header('Tổng quan', ngay.charAt(0).toUpperCase()+ngay.slice(1)) + `
+  ${missing>0?`<div class="card setup mb0" style="margin-bottom:16px">
+    <div class="flex between"><div><b>Kiểm kê đầu kỳ ngày ${dvn(d.settings.ngayDauKy)}</b><div class="ink2" style="font-size:14px">Còn ${missing} / ${total} dòng chưa nhập. Số tồn kho chỉ chính xác khi nhập đủ (kho không có hàng thì nhập 0).</div></div>
+    <button class="btn primary" onclick="go('opening')">${ic('clip')} Nhập kiểm kê</button></div>
+    <div class="bar"><span style="width:${Math.round(done/Math.max(total,1)*100)}%"></span></div>
+    <div class="muted" style="font-size:12.5px">${Math.round(done/Math.max(total,1)*100)}% hoàn thành</div></div>`:''}
+  <div class="grid g3">
+    <div class="card kpi hero span2">
+      <div class="label">Giá trị tồn kho</div>
+      <div class="value serif num">${fmt0(tq.giaTriTon)} <span style="font-size:20px">₫</span></div>
+      <div class="sub">${(d.tonKho||[]).filter(r=>N(r.tong)>0).length} mã đang có hàng · giá vốn mua bình quân, hàng ở PH cộng chi phí chuyển</div>
+      <div class="split"><span style="width:${loc.vn/tot*100}%;background:#C9A57A"></span><span style="width:${loc.ph/tot*100}%;background:#8DB255"></span><span style="width:${loc.dd/tot*100}%;background:#6FA9BE"></span></div>
+      <div class="legend"><span><i style="background:#C9A57A"></i>Việt Nam ${compactVND(loc.vn)}</span><span><i style="background:#8DB255"></i>Philippines ${compactVND(loc.ph)}</span><span><i style="background:#6FA9BE"></i>Đang đi ${compactVND(loc.dd)}</span></div>
+    </div>
+    <div class="card kpi">
+      <div class="label">Cần chú ý</div>
+      <div class="value serif num" style="color:${alerts.length?'var(--amber)':'var(--matcha)'}">${alerts.length}</div>
+      <div class="sub">${alerts.length? 'việc cần xử lý, xem danh sách bên dưới':'Không có cảnh báo'}</div>
+      <div class="sub">${open} chuyến đang trên đường</div>
+    </div>
+  </div>
+  <div class="grid g4 mt">
+    ${cn.map(c=>`<div class="card kpi"><div class="label">Phải thu ${c.tienTe}</div><div class="value serif num">${fmt(c.conPhaiThu)}</div>
+      <div class="sub">${N(c.quaHan)>0?`<span class="badge b-red">Quá hạn ${fmt(c.quaHan)}</span>`:'Không có khoản quá hạn'}</div></div>`).join('')}
+    <div class="card kpi"><div class="label">Tiền về tài khoản</div><div class="value serif num">${compactVND(tq.vndThucNhan)}</div><div class="sub">VND thực nhận từ ${dvn(d.settings.ngayDauKy)}</div></div>
+  </div>
+  <div class="grid g2 mt">
+    <div class="card"><h3>Cần chú ý <small>${alerts.length} mục</small></h3>
+      <div class="alerts">${alerts.length? alerts.slice(0,40).map(a=>`<div class="alert t-${a.tone}" style="cursor:pointer" onclick="go('${a.go}')"><div class="ic">${a.ic}</div><div><b>${esc(a.t)}</b><span>${a.s}</span></div></div>`).join('')
+        : `<div class="empty">Mọi thứ ổn. Đặt mức tồn tối thiểu ở Cài đặt để nhận cảnh báo sắp hết hàng.</div>`}</div></div>
+    <div class="card"><h3>Giá trị tồn theo nhóm <small>VND</small></h3>
+      ${byGroup.some(x=>x.v>0)? byGroup.map(x=>`<div class="hbar"><span>${esc(x.g)}</span><div class="track"><span style="width:${x.v/maxG*100}%"></span></div><span class="v num">${compactVND(x.v)}</span></div>`).join('')
+        : `<div class="empty">Chưa có giá trị. Nhập giá vốn ở Kiểm kê đầu kỳ hoặc phiếu Nhập mua.</div>`}
+    </div>
+  </div>`;
+}
+
+/* ---------------- 2. Tồn kho ---------------- */
+function pageStock(){
+  const d=D(), u=S.ui;
+  const groups=['Tất cả',...new Set((d.tonKho||[]).map(r=>r.nhom).filter(Boolean))];
+  const q=u.stockQ.trim().toLowerCase();
+  const rows=(d.tonKho||[]).filter(r=>(u.stockGroup==='Tất cả'||r.nhom===u.stockGroup) && (!q || (r.ma+' '+r.ten).toLowerCase().includes(q)) && (!u.stockAlert || r.canhBao));
+  return header('Tồn kho', `Tổng tồn = Việt Nam + Philippines + đang đi. Khả dụng đã trừ hàng chốt invoice nhưng chưa giao.`) + `
+  <div class="toolbar">
+    <div class="search">${ic('search')}<input placeholder="Tìm mã hoặc tên sản phẩm" value="${esc(u.stockQ)}" oninput="S.ui.stockQ=this.value;rerenderKeep(this)"></div>
+    <button class="chip ${u.stockAlert?'on':''}" onclick="S.ui.stockAlert=!S.ui.stockAlert;render()">Chỉ mã có cảnh báo</button>
+  </div>
+  <div class="chips" style="margin-bottom:14px">${groups.map(g=>`<button class="chip ${u.stockGroup===g?'on':''}" onclick="S.ui.stockGroup='${esc(g)}';render()">${esc(g)}</button>`).join('')}</div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Sản phẩm</th><th class="r">VN</th><th class="r">PH</th><th class="r">Đang đi</th><th class="r">Tổng</th><th class="r hide-m">Đã hứa giao</th><th class="r">Khả dụng</th><th class="r hide-m">Còn bán</th><th class="r hide-m">Giá trị</th><th>Trạng thái</th></tr></thead>
+    <tbody>${rows.map(r=>`<tr>
+      <td class="pname"><b>${esc(r.ten)}</b><small>${esc(r.ma)} · ${esc(r.dvt)}</small></td>
+      <td class="r num">${fmt(r.vn)}</td><td class="r num">${fmt(r.ph)}</td><td class="r num">${N(r.dangDi)?fmt(r.dangDi):'<span class="muted">0</span>'}</td>
+      <td class="r num"><b>${fmt(r.tong)}</b></td><td class="r num hide-m">${N(r.daHua)?fmt(r.daHua):'<span class="muted">0</span>'}</td>
+      <td class="r num" style="${N(r.khaDung)<0?'color:var(--red);font-weight:700':''}">${fmt(r.khaDung)}</td>
+      <td class="r num hide-m">${r.ngayConBan!==''&&r.ngayConBan!=null?fmt0(r.ngayConBan)+' ngày':'<span class="muted">chưa bán</span>'}</td>
+      <td class="r num hide-m">${N(r.giaTri)?compactVND(r.giaTri):'<span class="muted">-</span>'}</td>
+      <td>${r.canhBao?`<span class="badge ${alertTone(r.canhBao)}">${esc(r.canhBao)}</span>`:'<span class="badge b-green">Ổn</span>'}</td></tr>`).join('')
+      || `<tr><td colspan="10" class="empty">Không có mã phù hợp</td></tr>`}</tbody>
+  </table></div>
+  <p class="muted" style="font-size:12.5px">"Còn bán" ước tính theo lượng giao ${d.settings.soNgayTocDo} ngày gần nhất. Mức tối thiểu chỉnh ở Cài đặt.</p>`;
+}
+// giữ con trỏ khi gõ tìm kiếm
+function rerenderKeep(el){ const pos=el.selectionStart, ph=el.placeholder; render(); const n=[...document.querySelectorAll('input')].find(x=>x.placeholder===ph); if(n){n.focus(); n.setSelectionRange(pos,pos);} }
+
+/* ---------------- 3. Kiểm kê đầu kỳ ---------------- */
+function pageOpening(){
+  const d=D(), dirty=S.ui.opDirty, q=S.ui.opQ.trim().toLowerCase();
+  const map={}; (d.tonDauKy||[]).forEach(r=>{ (map[r.ma]=map[r.ma]||{})[r.kho]=r; });
+  const prods=products().filter(p=>!q || (p.ma+' '+p.ten).toLowerCase().includes(q));
+  const groups=groupBy(prods, p=>p.nhom||'Khác');
+  const val=(ma,kho,k)=>{ const key=ma+'|'+kho+'|'+k; if(key in dirty) return dirty[key]; const r=(map[ma]||{})[kho]; return r? (r[k]===''||r[k]==null?'':r[k]) : ''; };
+  const pval=(ma,k)=>{ for(const kho of ['VN','PH','Đang đi']){ const v=val(ma,kho,k); if(v!=='') return v; } return ''; };
+  const total=(d.tonDauKy||[]).length, missing=(d.tonDauKy||[]).filter(r=>r.sl===''||r.sl==null).length;
+  const nDirty=Object.keys(dirty).length;
+  return header('Kiểm kê đầu kỳ', `Số tồn thực tế đầu ngày ${dvn(d.settings.ngayDauKy)}. Nhập 0 cho kho không có hàng. Giá vốn và hạn dùng dùng chung cho cả mã.`,
+    `<label class="f" style="flex-direction:row;align-items:center;gap:8px">Ngày kiểm kê <input type="date" class="in" style="width:auto" value="${d.settings.ngayDauKy}" onchange="save('setNgayDauKy',{ngay:this.value})"></label>`) + `
+  <div class="card setup" style="margin-bottom:14px"><div class="flex between"><b>${total-missing} / ${total} dòng đã nhập</b><span class="muted">${missing} dòng còn trống</span></div>
+    <div class="bar"><span style="width:${Math.round((total-missing)/Math.max(total,1)*100)}%"></span></div></div>
+  <div class="toolbar"><div class="search">${ic('search')}<input placeholder="Tìm mã kiểm kê" value="${esc(S.ui.opQ)}" oninput="S.ui.opQ=this.value;rerenderKeep(this)"></div></div>
+  <div class="op-head"><span>Sản phẩm</span><span>Tồn VN</span><span>Tồn PH</span><span>Đang đi</span><span>Giá vốn VND/ĐVT</span><span>Hạn dùng (lô gần nhất)</span><span></span></div>
+  ${Object.entries(groups).map(([g,ps])=>`<div class="op-group">${esc(g)}</div>`+ps.map(p=>{
+    const filled=['VN','PH','Đang đi'].every(k=>val(p.ma,k,'sl')!=='');
+    return `<div class="op-card ${filled?'done':''}">
+      <div class="pname pn"><b>${esc(p.ten)}</b><small>${esc(p.ma)} · ${esc(p.dvt)}${p.quyCach?' · '+esc(p.quyCach):''}</small></div>
+      ${['VN','PH','Đang đi'].map(k=>{const key=p.ma+'|'+k+'|sl';return `<div><span class="lab">${k}</span><input class="in num ${key in dirty?'dirty':''}" inputmode="decimal" placeholder="—" value="${esc(val(p.ma,k,'sl'))}" oninput="opSet('${p.ma}','${k}','sl',this)"></div>`;}).join('')}
+      <div class="wide"><span class="lab">Giá vốn VND/ĐVT</span><input class="in num ${(p.ma+'|*|giaVon') in dirty?'dirty':''}" inputmode="numeric" placeholder="tùy chọn" value="${esc(dirty[p.ma+'|*|giaVon']??pval(p.ma,'giaVon'))}" oninput="opSet('${p.ma}','*','giaVon',this)"></div>
+      <div class="wide"><span class="lab">Hạn dùng</span><input type="date" class="in ${(p.ma+'|*|hsd') in dirty?'dirty':''}" value="${esc(dirty[p.ma+'|*|hsd']??pval(p.ma,'hsd'))}" onchange="opSet('${p.ma}','*','hsd',this)"></div>
+      <button class="btn sm ghost" title="Điền 0 vào ô trống" onclick="opZero('${p.ma}')">Điền 0</button>
+    </div>`;}).join('')).join('')}
+  ${nDirty?`<div class="savebar"><span>${opChangedRows().length} dòng thay đổi</span><span class="flex"><button class="btn sm ghost" style="color:#fff" onclick="S.ui.opDirty={};render()">Bỏ</button><button class="btn sm green" data-save onclick="opSave()">Lưu vào Sheet</button></span></div>`:''}`;
+}
+function opSet(ma,kho,k,el){ S.ui.opDirty[ma+'|'+kho+'|'+k]=el.value.trim(); el.classList.add('dirty'); refreshSavebar(); }
+function opZero(ma){ const d=D(); ['VN','PH','Đang đi'].forEach(k=>{ const r=(d.tonDauKy||[]).find(x=>x.ma===ma&&x.kho===k); const key=ma+'|'+k+'|sl'; if(!(key in S.ui.opDirty) && (!r || r.sl===''||r.sl==null)) S.ui.opDirty[key]='0'; }); render(); }
+function refreshSavebar(){ const has=document.querySelector('.savebar'); if(!has){ render(); return; } has.querySelector('span').textContent=opChangedRows().length+' dòng thay đổi'; }
+function opChangedRows(){
+  const out={}, dirty=S.ui.opDirty;
+  Object.entries(dirty).forEach(([key,v])=>{ const [ma,kho,k]=key.split('|');
+    const khos = kho==='*' ? ['VN','PH','Đang đi'] : [kho];
+    khos.forEach(kk=>{ const id=ma+'|'+kk; out[id]=out[id]||{ma, kho:kk}; out[id][k]= k==='hsd'? v : (v===''?'':num(v)); }); });
+  return Object.values(out);
+}
+function opSave(){
+  const rows=opChangedRows();
+  for(const r of rows){ for(const k of ['sl','giaVon']) if(k in r && r[k]!=='' && isNaN(Number(r[k]))){ toast(`Số không hợp lệ ở ${r.ma} ${r.kho}`, true); return; } }
+  save('saveTonDauKy',{rows}, ()=>{ S.ui.opDirty={}; });
+}
+
+/* ---------------- dòng hàng dùng chung ---------------- */
+function productOptions(sel){
+  const g=groupBy(products().filter(p=>p.trangThai!=='Ngừng bán'), p=>p.nhom||'Khác');
+  return `<option value="">Chọn sản phẩm…</option>`+Object.entries(g).map(([n,ps])=>`<optgroup label="${esc(n)}">${ps.map(p=>`<option value="${esc(p.ma)}" ${p.ma===sel?'selected':''}>${esc(p.ma)} · ${esc(p.ten)}</option>`).join('')}</optgroup>`).join('');
+}
+function draft(key, init){ if(!S.draft[key]) S.draft[key]=init(); return S.draft[key]; }
+function setD(key, path, v){ const parts=path.split('.'); let o=S.draft[key]; for(let i=0;i<parts.length-1;i++) o=o[parts[i]]; o[parts[parts.length-1]]=v; }
+function addLine(key, line){ S.draft[key].lines.push(line); render(); }
+function delLine(key, i){ S.draft[key].lines.splice(i,1); if(!S.draft[key].lines.length) S.draft[key].lines.push({}); render(); }
+const optList = (arr, sel) => arr.map(x=>`<option ${x===sel?'selected':''}>${esc(x)}</option>`).join('');
+
+/* ---------------- 4. Nhập / Xuất kho ---------------- */
+function pageMoves(){
+  const d=D(), f=draft('pk',()=>({ngay:today(), loai:'Nhập mua', kho:'VN', chungTu:'', ghiChu:'', lines:[{}]}));
+  const isBuy=f.loai==='Nhập mua', inc=(d.settings.loaiPhieu.find(x=>x.ten===f.loai)||{}).dau>0;
+  const recent=(d.phieuKho||[]).slice(-25).reverse();
+  return header('Nhập / Xuất kho', 'Nhập mua, khách trả hàng, xuất mẫu, xuất dùng booth, hủy hỏng, kiểm kê. Bán hàng ghi ở Invoice.') + `
+  <div class="grid g2" style="grid-template-columns:1.25fr .75fr;align-items:start">
+  <div class="card"><h3>Phiếu mới <span class="badge ${inc?'b-green':'b-coffee'}">${inc?'Tăng kho':'Giảm kho'}</span></h3>
+    <div class="form">
+      <div class="seg">${d.settings.loaiPhieu.map(x=>`<button class="${f.loai===x.ten?'on':''}" onclick="setD('pk','loai','${esc(x.ten)}');render()">${esc(x.ten)}</button>`).join('')}</div>
+      <div class="row">
+        <label class="f">Ngày<input type="date" class="in" value="${f.ngay}" onchange="setD('pk','ngay',this.value)"></label>
+        <label class="f">Kho<select class="in" onchange="setD('pk','kho',this.value)">${optList(d.settings.kho,f.kho)}</select></label>
+        <label class="f">${isBuy?'Nhà cung cấp / số chứng từ':'Số chứng từ'}<input class="in" value="${esc(f.chungTu)}" oninput="setD('pk','chungTu',this.value)"></label>
+      </div>
+      <div class="lines">${f.lines.map((l,i)=>`<div class="line" style="grid-template-columns:2fr .8fr ${isBuy?'1fr ':''}.9fr 1fr auto">
+        <label class="f">Sản phẩm<select class="in" onchange="setD('pk','lines.${i}.ma',this.value);render()">${productOptions(l.ma)}</select></label>
+        <label class="f">SL ${l.ma?`<small>${esc(prod(l.ma).dvt)}</small>`:''}<input class="in num" inputmode="decimal" value="${esc(l.sl||'')}" oninput="setD('pk','lines.${i}.sl',this.value)"></label>
+        ${isBuy?`<label class="f">Giá vốn VND/ĐVT<input class="in num" inputmode="numeric" value="${esc(l.giaVon||'')}" oninput="setD('pk','lines.${i}.giaVon',this.value)"></label>`:''}
+        <label class="f">Lô<input class="in" value="${esc(l.lo||'')}" oninput="setD('pk','lines.${i}.lo',this.value)"></label>
+        <label class="f">Hạn dùng<input type="date" class="in" value="${esc(l.hsd||'')}" onchange="setD('pk','lines.${i}.hsd',this.value)"></label>
+        <button class="x" title="Xóa dòng" onclick="delLine('pk',${i})">×</button></div>`).join('')}</div>
+      <div class="flex between"><button class="btn sm" onclick="addLine('pk',{})">${ic('plus')} Thêm dòng</button>
+        <label class="f" style="flex:1;max-width:340px">Ghi chú<input class="in" value="${esc(f.ghiChu)}" oninput="setD('pk','ghiChu',this.value)"></label></div>
+      <div class="flex" style="justify-content:flex-end"><button class="btn primary" data-save onclick="submitPK()">Ghi phiếu</button></div>
+    </div></div>
+  <div class="card"><h3>Phiếu gần đây</h3>
+    <div class="alerts" style="max-height:560px">${recent.length? recent.map(r=>`<div class="alert ${N(r.slTangGiam)>=0?'t-green':'t-amber'}"><div class="ic">${N(r.slTangGiam)>=0?'+':'−'}</div>
+      <div><b>${esc(prod(r.ma).ten||r.ma)}</b><span>${esc(r.loai)} · ${esc(r.kho)} · <b class="num" style="display:inline">${fmt(r.sl)}</b> ${esc(prod(r.ma).dvt||'')} · ${dvn(r.ngay)}${r.chungTu?' · '+esc(r.chungTu):''}</span></div></div>`).join('')
+      : '<div class="empty">Chưa có phiếu nào</div>'}</div></div>
+  </div>`;
+}
+function num(v){ if(v===undefined||v===null) return ''; const s=String(v).trim(); if(s==='') return ''; return Number(s.replace(/\s/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.')); }
+function submitPK(){
+  const f=S.draft.pk;
+  const lines=f.lines.filter(l=>l.ma).map(l=>({ma:l.ma, sl:num(l.sl), giaVon:num(l.giaVon), lo:l.lo||'', hsd:l.hsd||''}));
+  if(!lines.length) return toast('Chọn ít nhất một sản phẩm', true);
+  if(lines.some(l=>!(l.sl>0))) return toast('Số lượng phải lớn hơn 0', true);
+  save('addPhieuKho', {ngay:f.ngay, loai:f.loai, kho:f.kho, chungTu:f.chungTu, ghiChu:f.ghiChu, lines}, ()=>{ delete S.draft.pk; });
+}
+
+/* ---------------- 5. Chuyển kho ---------------- */
+function pageTransfer(){
+  const d=D(), f=draft('ck',()=>({ngayGui:today(), khoGui:'VN', khoNhan:'PH', eta:'', vanDon:'', tongChiPhi:'', ghiChu:'', lines:[{}]}));
+  const all=groupBy(d.chuyenKho||[], r=>r.maChuyen);
+  const openS=Object.entries(all).filter(([k,rs])=>rs.some(r=>r.trangThai==='Đang đi')).sort((a,b)=>String(a[1][0].eta||'9').localeCompare(String(b[1][0].eta||'9')));
+  const doneS=Object.entries(all).filter(([k,rs])=>rs.every(r=>r.trangThai!=='Đang đi')).reverse().slice(0,15);
+  const t=today();
+  const shipCard=([k,rs],open)=>{
+    const sent=rs.reduce((s,r)=>s+N(r.slGui),0), rec=rs.reduce((s,r)=>s+N(r.slNhan),0), r0=rs[0];
+    const late=open && r0.eta && r0.eta<t, loss=rs.reduce((s,r)=>s+N(r.haoHut),0);
+    const nh=S.draft['nh_'+k]||{};
+    return `<div class="ship ${S.ui['ship_'+k]?'open':''}">
+      <div class="ship-h" onclick="S.ui['ship_${k}']=!S.ui['ship_${k}'];render()">
+        <span class="route">${esc(r0.khoGui)} → ${esc(r0.khoNhan)}</span><span class="muted">${esc(k)}${r0.vanDon?' · '+esc(r0.vanDon):''}</span>
+        <span class="muted">Gửi ${dvn(r0.ngayGui)}</span>
+        ${open?(r0.eta?`<span class="badge ${late?'b-red':'b-sky'}">${late?'Trễ '+daysBetween(r0.eta,t)+' ngày':'Đến '+dvn(r0.eta)}</span>`:'<span class="badge b-grey">Chưa có ngày đến</span>'):`<span class="badge b-green">Đã xong</span>`}
+        ${loss>0?`<span class="badge b-amber">Hao hụt ${fmt(loss)}</span>`:''}
+        <span style="margin-left:auto" class="num ink2">${rs.length} mã · nhận ${fmt(rec)}/${fmt(sent)}</span>
+      </div>
+      <div class="ship-b">
+        <div class="tbl-wrap"><table><thead><tr><th>Sản phẩm</th><th class="r">Gửi</th><th class="r">Đã nhận</th>${open?'<th class="r">Tổng nhận đến nay</th>':''}<th class="r hide-m">Chi phí</th><th>Trạng thái</th></tr></thead>
+        <tbody>${rs.map(r=>`<tr><td class="pname"><b>${esc(prod(r.ma).ten||r.ma)}</b><small>${esc(r.ma)} · ${esc(prod(r.ma).dvt||'')}</small></td>
+          <td class="r num">${fmt(r.slGui)}</td><td class="r num">${fmt(r.slNhan)}</td>
+          ${open?`<td class="r"><input class="in num" style="max-width:110px;text-align:right" inputmode="decimal" value="${esc((nh.lines||{})[r.maDong]??(N(r.slNhan)||''))}" placeholder="${fmt(r.slGui)}" oninput="nhSet('${k}','${r.maDong}',this.value)"></td>`:''}
+          <td class="r num hide-m">${N(r.chiPhi)?fmt0(r.chiPhi):'-'}</td><td><span class="badge ${r.trangThai==='Đang đi'?'b-sky':(r.trangThai==='Đã đóng'?'b-grey':'b-green')}">${esc(r.trangThai)}</span></td></tr>`).join('')}</tbody></table></div>
+        ${open?`<div class="flex mt between">
+          <div class="flex"><label class="f" style="flex-direction:row;align-items:center;gap:8px">Ngày nhận <input type="date" class="in" style="width:auto" value="${nh.ngay||t}" onchange="nhMeta('${k}','ngay',this.value)"></label>
+          <button class="btn sm" onclick="nhFill('${k}')">Nhận đủ tất cả</button></div>
+          <div class="flex"><label class="flex" style="font-size:13.5px"><input type="checkbox" ${nh.dong?'checked':''} onchange="nhMeta('${k}','dong',this.checked)"> Đóng chuyến (phần thiếu tính hao hụt)</label>
+          <button class="btn green" data-save onclick="submitNH('${k}')">Lưu nhận hàng</button></div></div>`:''}
+      </div></div>`;
+  };
+  return header('Chuyển kho', 'Hàng gửi đi trừ khỏi kho gửi ngay, nằm ở "Đang đi" đến khi nhận. Chi phí cước, thuế, thông quan cộng vào giá vốn hàng ở PH.') + `
+  <div class="grid g2" style="grid-template-columns:.95fr 1.05fr;align-items:start">
+  <div class="card"><h3>Tạo chuyến hàng</h3><div class="form">
+    <div class="row">
+      <label class="f">Kho gửi<select class="in" onchange="setD('ck','khoGui',this.value);render()">${optList(d.settings.kho,f.khoGui)}</select><small>Chọn "Đang đi" cho hàng đã trên đường từ trước ngày kiểm kê</small></label>
+      <label class="f">Kho nhận<select class="in" onchange="setD('ck','khoNhan',this.value)">${optList(d.settings.kho.filter(x=>x!=='Đang đi'),f.khoNhan)}</select></label>
+    </div><div class="row">
+      <label class="f">Ngày gửi<input type="date" class="in" value="${f.ngayGui}" onchange="setD('ck','ngayGui',this.value)"></label>
+      <label class="f">Ngày dự kiến đến<input type="date" class="in" value="${f.eta}" onchange="setD('ck','eta',this.value)"></label>
+    </div><div class="row">
+      <label class="f">Vận đơn / container<input class="in" value="${esc(f.vanDon)}" oninput="setD('ck','vanDon',this.value)"></label>
+      <label class="f">Tổng chi phí chuyển VND<input class="in num" inputmode="numeric" value="${esc(f.tongChiPhi)}" oninput="setD('ck','tongChiPhi',this.value)"><small>Cước, thuế, thông quan. Chia theo số lượng từng mã.</small></label>
+    </div>
+    <div class="lines">${f.lines.map((l,i)=>`<div class="line" style="grid-template-columns:2fr 1fr auto">
+      <label class="f">Sản phẩm<select class="in" onchange="setD('ck','lines.${i}.ma',this.value);render()">${productOptions(l.ma)}</select>
+        ${l.ma?`<small>Tồn ${esc(f.khoGui)}: ${fmt(f.khoGui==='VN'?stockOf(l.ma).vn:f.khoGui==='PH'?stockOf(l.ma).ph:stockOf(l.ma).dangDi)} ${esc(prod(l.ma).dvt)}</small>`:''}</label>
+      <label class="f">SL gửi<input class="in num" inputmode="decimal" value="${esc(l.slGui||'')}" oninput="setD('ck','lines.${i}.slGui',this.value)"></label>
+      <button class="x" onclick="delLine('ck',${i})">×</button></div>`).join('')}</div>
+    <div class="flex between"><button class="btn sm" onclick="addLine('ck',{})">${ic('plus')} Thêm mã</button><button class="btn primary" data-save onclick="submitCK()">Tạo chuyến</button></div>
+  </div></div>
+  <div><h3 class="serif" style="margin:4px 0 12px;font-size:19px">Đang trên đường <span class="muted" style="font-family:'Be Vietnam Pro';font-size:14px">${openS.length} chuyến</span></h3>
+    ${openS.length? openS.map(x=>shipCard(x,true)).join('') : '<div class="card empty">Không có chuyến nào đang đi</div>'}
+    ${doneS.length?`<h3 class="serif" style="margin:22px 0 12px;font-size:17px">Đã nhận gần đây</h3>${doneS.map(x=>shipCard(x,false)).join('')}`:''}
+  </div></div>`;
+}
+function nhSet(k,maDong,v){ const n=S.draft['nh_'+k]=S.draft['nh_'+k]||{}; n.lines=n.lines||{}; n.lines[maDong]=v; }
+function nhMeta(k,key,v){ const n=S.draft['nh_'+k]=S.draft['nh_'+k]||{}; n[key]=v; }
+function nhFill(k){ const n=S.draft['nh_'+k]=S.draft['nh_'+k]||{}; n.lines={}; (D().chuyenKho||[]).filter(r=>r.maChuyen===k).forEach(r=>n.lines[r.maDong]=String(r.slGui)); render(); }
+function submitNH(k){
+  const n=S.draft['nh_'+k]||{}, rows=(D().chuyenKho||[]).filter(r=>r.maChuyen===k);
+  const lines=rows.map(r=>({maDong:r.maDong, slNhan: (n.lines&&n.lines[r.maDong]!==undefined&&n.lines[r.maDong]!=='')? num(n.lines[r.maDong]) : N(r.slNhan)}));
+  if(lines.some(l=>isNaN(l.slNhan))) return toast('Số lượng nhận không hợp lệ', true);
+  save('nhanHang',{ngayNhan:n.ngay||today(), dongChuyen:!!n.dong, lines}, ()=>{ delete S.draft['nh_'+k]; });
+}
+function submitCK(){
+  const f=S.draft.ck;
+  const lines=f.lines.filter(l=>l.ma).map(l=>({ma:l.ma, slGui:num(l.slGui)}));
+  if(!lines.length) return toast('Chọn ít nhất một sản phẩm', true);
+  if(lines.some(l=>!(l.slGui>0))) return toast('Số lượng gửi phải lớn hơn 0', true);
+  if(f.khoGui===f.khoNhan) return toast('Kho gửi và kho nhận phải khác nhau', true);
+  const tong=N(num(f.tongChiPhi)), sumQ=lines.reduce((s,l)=>s+l.slGui,0);
+  lines.forEach(l=>l.chiPhi= sumQ? Math.round(tong*l.slGui/sumQ) : 0);
+  save('addChuyenKho',{ngayGui:f.ngayGui, khoGui:f.khoGui, khoNhan:f.khoNhan, eta:f.eta, vanDon:f.vanDon, ghiChu:f.ghiChu, lines}, ()=>{ delete S.draft.ck; });
+}
+
+/* ---------------- 6. Invoice ---------------- */
+function pageInvoice(){
+  const d=D(), flt=S.ui.invFilter;
+  let inv=(d.invoices||[]).slice().reverse();
+  if(flt==='Còn nợ') inv=inv.filter(i=>N(i.conPhaiThu)>0);
+  else if(flt==='Quá hạn') inv=inv.filter(i=>N(i.quaHan)>0&&N(i.conPhaiThu)>0);
+  else if(flt!=='Tất cả') inv=inv.filter(i=>i.trangThai===flt);
+  const ct=groupBy(d.ctInvoice||[], r=>r.soInv);
+  const undelivered=i=>(ct[i.soInv]||[]).reduce((s,r)=>s+N(r.slChuaGiao),0);
+  const tone=s=>({'Đã chốt':'b-green','Nợ cũ':'b-coffee','Nháp':'b-grey','Hủy':'b-red'})[s]||'b-grey';
+  return header('Invoice', 'Đã chốt: trừ kho theo SL đã giao và tính công nợ. Nợ cũ: invoice trước ngày kiểm kê, chỉ tính công nợ.', `<button class="btn primary" onclick="openInvForm()">${ic('plus')} Tạo invoice</button>`) + `
+  <div class="chips" style="margin-bottom:14px">${['Còn nợ','Quá hạn','Đã chốt','Nợ cũ','Nháp','Hủy','Tất cả'].map(x=>`<button class="chip ${flt===x?'on':''}" onclick="S.ui.invFilter='${x}';render()">${x}</button>`).join('')}</div>
+  <div class="tbl-wrap"><table><thead><tr><th>Số invoice</th><th class="hide-m">Ngày</th><th>Khách</th><th>Trạng thái</th><th class="r">Tổng</th><th class="r">Còn phải thu</th><th class="hide-m">Hạn</th><th class="hide-m">Giao hàng</th></tr></thead>
+  <tbody>${inv.map(i=>`<tr style="cursor:pointer" onclick="openInv('${esc(i.soInv)}')">
+    <td><b>${esc(i.soInv)}</b></td><td class="hide-m">${dvn(i.ngay)}</td><td>${esc(i.khach)}</td><td><span class="badge ${tone(i.trangThai)}">${esc(i.trangThai)}</span></td>
+    <td class="r num">${money(i.tong,i.tienTe)}</td><td class="r num"><b>${N(i.conPhaiThu)?money(i.conPhaiThu,i.tienTe):'<span class="muted">0</span>'}</b></td>
+    <td class="hide-m">${i.hanTT?dvn(i.hanTT):''} ${N(i.quaHan)>0&&N(i.conPhaiThu)>0?`<span class="badge b-red">+${i.quaHan}</span>`:''}</td>
+    <td class="hide-m">${i.trangThai==='Đã chốt'?(undelivered(i)>0?`<span class="badge b-amber">Chưa giao ${fmt(undelivered(i))}</span>`:'<span class="badge b-green">Đã giao đủ</span>'):''}</td></tr>`).join('')
+    || `<tr><td colspan="8" class="empty">Không có invoice</td></tr>`}</tbody></table></div>`;
+}
+function openModal(html){ $('#modal').innerHTML=html; $('#modalBg').classList.add('on'); }
+function closeModal(){ $('#modalBg').classList.remove('on'); }
+$('#modalBg').addEventListener('click',e=>{ if(e.target.id==='modalBg') closeModal(); });
+
+function openInvForm(){
+  S.draft.inv = S.draft.inv || {ngay:today(), soInv:'', khach:'', tienTe:'PHP', tyGia:'', trangThai:'Đã chốt', hanTT:'', ship:'', dieuChinh:'', ghiChu:'', lines:[{kho:'PH', dvtInv:'ĐVT chuẩn'}]};
+  renderInvForm();
+}
+function renderInvForm(){
+  const d=D(), f=S.draft.inv;
+  const tot=f.lines.reduce((s,l)=>s+N(num(l.slInv))*N(num(l.donGia)),0)+N(num(f.ship))+N(num(f.dieuChinh));
+  openModal(`<div class="flex between"><h2 class="serif">Tạo invoice</h2><button class="btn ghost" onclick="closeModal()">Đóng</button></div>
+  <div class="form mt">
+    <div class="row">
+      <label class="f">Số invoice<input class="in" value="${esc(f.soInv)}" oninput="setD('inv','soInv',this.value)" placeholder="VD: NICO-09122026-01"></label>
+      <label class="f">Ngày<input type="date" class="in" value="${f.ngay}" onchange="setD('inv','ngay',this.value)"></label>
+      <label class="f">Khách hàng<input class="in" value="${esc(f.khach)}" oninput="setD('inv','khach',this.value)" list="khachList"></label>
+      <datalist id="khachList">${[...new Set((d.invoices||[]).map(i=>i.khach).filter(Boolean))].map(k=>`<option value="${esc(k)}">`).join('')}</datalist>
+    </div><div class="row">
+      <label class="f">Tiền tệ<select class="in" onchange="setD('inv','tienTe',this.value);renderInvForm()">${optList(d.settings.tienTe,f.tienTe)}</select></label>
+      <label class="f">Tỷ giá VND/1 ${esc(f.tienTe)}<input class="in num" inputmode="decimal" value="${esc(f.tienTe==='VND'?'1':f.tyGia)}" ${f.tienTe==='VND'?'disabled':''} oninput="setD('inv','tyGia',this.value)"></label>
+      <label class="f">Trạng thái<select class="in" onchange="setD('inv','trangThai',this.value)">${optList(d.settings.ttInvoice,f.trangThai)}</select></label>
+      <label class="f">Hạn thanh toán<input type="date" class="in" value="${f.hanTT}" onchange="setD('inv','hanTT',this.value)"></label>
+    </div>
+    <div class="lines">${f.lines.map((l,i)=>{const p=prod(l.ma);return `<div class="line" style="grid-template-columns:2fr .7fr .9fr .8fr .9fr .8fr auto">
+      <label class="f">Sản phẩm<select class="in" onchange="setD('inv','lines.${i}.ma',this.value);renderInvForm()">${productOptions(l.ma)}</select>
+        ${l.ma?`<small>Khả dụng ${fmt(stockOf(l.ma).khaDung)} ${esc(p.dvt)} · PH ${fmt(stockOf(l.ma).ph)}</small>`:''}</label>
+      <label class="f">Kho xuất<select class="in" onchange="setD('inv','lines.${i}.kho',this.value)">${optList(['PH','VN'],l.kho)}</select></label>
+      <label class="f">ĐVT<select class="in" onchange="setD('inv','lines.${i}.dvtInv',this.value);renderInvForm()">${optList(['ĐVT chuẩn'].concat(N(p.thung)?['Thùng']:[]),l.dvtInv)}</select>
+        <small>${l.dvtInv==='Thùng'?`1 thùng = ${fmt(p.thung)} ${esc(p.dvt)}`:esc(p.dvt||'')}</small></label>
+      <label class="f">SL<input class="in num" inputmode="decimal" value="${esc(l.slInv||'')}" oninput="setD('inv','lines.${i}.slInv',this.value);updInvTotal()"></label>
+      <label class="f">Đơn giá<input class="in num" inputmode="decimal" value="${esc(l.donGia||'')}" oninput="setD('inv','lines.${i}.donGia',this.value);updInvTotal()"></label>
+      <label class="f">Đã giao<input class="in num" inputmode="decimal" value="${esc(l.slGiao||'')}" placeholder="0" oninput="setD('inv','lines.${i}.slGiao',this.value)"></label>
+      <button class="x" onclick="S.draft.inv.lines.splice(${i},1);if(!S.draft.inv.lines.length)S.draft.inv.lines.push({kho:'PH',dvtInv:'ĐVT chuẩn'});renderInvForm()">×</button></div>`;}).join('')}</div>
+    <div class="flex"><button class="btn sm" onclick="S.draft.inv.lines.push({kho:'PH',dvtInv:'ĐVT chuẩn'});renderInvForm()">${ic('plus')} Thêm dòng</button></div>
+    <div class="row">
+      <label class="f">Ship thu khách<input class="in num" inputmode="decimal" value="${esc(f.ship)}" oninput="setD('inv','ship',this.value);updInvTotal()"></label>
+      <label class="f">Điều chỉnh +/- <small>số âm để giảm</small><input class="in num" inputmode="decimal" value="${esc(f.dieuChinh)}" oninput="setD('inv','dieuChinh',this.value);updInvTotal()"></label>
+      <label class="f">Ghi chú / link<input class="in" value="${esc(f.ghiChu)}" oninput="setD('inv','ghiChu',this.value)"></label>
+    </div>
+    <div class="hint">"Đã giao" là số đã xuất khỏi kho. Để trống nếu chưa giao, cập nhật sau trong chi tiết invoice. Hàng đã giao trước ngày kiểm kê: chọn trạng thái Nợ cũ.</div>
+    <div class="flex between"><span class="serif" style="font-size:20px">Tổng: <b class="num" id="invTotal">${money(tot,f.tienTe)}</b></span>
+      <button class="btn primary" data-save onclick="submitInv()">Lưu invoice</button></div>
+  </div>`);
+}
+function invTotal(f){ return f.lines.reduce((s,l)=>s+N(num(l.slInv))*N(num(l.donGia)),0)+N(num(f.ship))+N(num(f.dieuChinh)); }
+function updInvTotal(){ const el=$('#invTotal'); if(el) el.textContent=money(invTotal(S.draft.inv),S.draft.inv.tienTe); }
+function submitInv(){
+  const f=S.draft.inv;
+  if(!f.soInv.trim()) return toast('Nhập số invoice', true);
+  const lines=f.lines.filter(l=>l.ma).map(l=>({ma:l.ma, kho:l.kho||'PH', dvtInv:l.dvtInv||'ĐVT chuẩn', slInv:num(l.slInv), donGia:num(l.donGia)||0, slGiao:num(l.slGiao)||0, ngayGiao:f.ngay}));
+  if(!lines.length) return toast('Thêm ít nhất một dòng hàng', true);
+  if(lines.some(l=>!(l.slInv>0))) return toast('SL invoice phải lớn hơn 0', true);
+  if(lines.some(l=>l.slGiao>l.slInv)) return toast('SL đã giao không được lớn hơn SL invoice', true);
+  if(f.tienTe!=='VND' && !(num(f.tyGia)>0)) return toast('Nhập tỷ giá VND', true);
+  save('addInvoice',{soInv:f.soInv.trim(), ngay:f.ngay, khach:f.khach, tienTe:f.tienTe, tyGia:f.tienTe==='VND'?1:num(f.tyGia), trangThai:f.trangThai, hanTT:f.hanTT, ship:num(f.ship)||0, dieuChinh:num(f.dieuChinh)||0, ghiChu:f.ghiChu, lines}, ()=>{ delete S.draft.inv; closeModal(); });
+}
+function openInv(so){
+  const d=D(), i=(d.invoices||[]).find(x=>x.soInv===so); if(!i) return;
+  const lines=(d.ctInvoice||[]).filter(r=>r.soInv===so), pays=(d.thuTien||[]).filter(r=>r.soInv===so);
+  const g=S.draft['gh_'+so]=S.draft['gh_'+so]||{ngay:today(), lines:{}};
+  openModal(`<div class="flex between"><div><h2 class="serif">${esc(i.soInv)}</h2><div class="ink2">${esc(i.khach)} · ${dvn(i.ngay)} · ${esc(i.tienTe)}${N(i.tyGia)&&i.tienTe!=='VND'?' · tỷ giá '+fmt(i.tyGia):''}</div></div><button class="btn ghost" onclick="closeModal()">Đóng</button></div>
+  <div class="grid g3 mt">
+    <div class="card kpi"><div class="label">Tổng invoice</div><div class="value serif num" style="font-size:22px">${money(i.tong,i.tienTe)}</div></div>
+    <div class="card kpi"><div class="label">Đã thanh toán</div><div class="value serif num" style="font-size:22px">${money(i.daTT,i.tienTe)}</div></div>
+    <div class="card kpi"><div class="label">Còn phải thu</div><div class="value serif num" style="font-size:22px;color:${N(i.conPhaiThu)>0?'var(--red)':'var(--matcha)'}">${money(i.conPhaiThu,i.tienTe)}</div>${N(i.quaHan)>0&&N(i.conPhaiThu)>0?`<div class="sub"><span class="badge b-red">Quá hạn ${i.quaHan} ngày</span></div>`:''}</div>
+  </div>
+  <div class="card mt"><div class="row">
+    <label class="f">Trạng thái<select class="in" id="invTT">${optList(d.settings.ttInvoice,i.trangThai)}</select></label>
+    <label class="f">Hạn thanh toán<input type="date" class="in" id="invHan" value="${i.hanTT||''}"></label>
+    <label class="f">Tỷ giá VND<input class="in num" id="invTG" value="${esc(i.tyGia)}"></label>
+    <label class="f">&nbsp;<button class="btn" data-save onclick="save('updateInvoice',{soInv:'${esc(so)}',trangThai:$('#invTT').value,hanTT:$('#invHan').value,tyGia:num($('#invTG').value)},()=>openInv('${esc(so)}'))">Cập nhật</button></label>
+  </div></div>
+  <h3 class="mt">Hàng trong invoice</h3>
+  <div class="tbl-wrap"><table><thead><tr><th>Sản phẩm</th><th>Kho</th><th class="r">SL</th><th class="r">Đơn giá</th><th class="r">Thành tiền</th><th class="r">Đã giao</th><th class="r">Tổng đã giao đến nay</th></tr></thead>
+  <tbody>${lines.map(r=>`<tr><td class="pname"><b>${esc(prod(r.ma).ten||r.ma)}</b><small>${esc(r.ma)} · ${esc(r.dvtInv==='Thùng'?'thùng':prod(r.ma).dvt||'')}</small></td><td>${esc(r.kho)}</td>
+    <td class="r num">${fmt(r.slInv)}</td><td class="r num">${fmt(r.donGia)}</td><td class="r num">${fmt(r.thanhTien)}</td><td class="r num">${fmt(r.slGiao)}${r.ngayGiao?`<br><small class="muted">${dvn(r.ngayGiao)}</small>`:''}</td>
+    <td class="r"><input class="in num" style="max-width:100px;text-align:right" inputmode="decimal" value="${esc(g.lines[r.maDong]??(N(r.slGiao)||''))}" placeholder="${fmt(r.slInv)}" oninput="S.draft['gh_${esc(so)}'].lines['${r.maDong}']=this.value"></td></tr>`).join('')}</tbody></table></div>
+  <div class="flex mt between"><div class="flex"><label class="f" style="flex-direction:row;align-items:center;gap:8px">Ngày giao <input type="date" class="in" style="width:auto" value="${g.ngay}" onchange="S.draft['gh_${esc(so)}'].ngay=this.value"></label>
+    <button class="btn sm" onclick="${lines.map(r=>`S.draft['gh_${esc(so)}'].lines['${r.maDong}']='${r.slInv}';`).join('')}openInv('${esc(so)}')">Giao đủ tất cả</button></div>
+    <button class="btn green" data-save onclick="submitGH('${esc(so)}')">Lưu giao hàng</button></div>
+  ${i.trangThai!=='Đã chốt'?`<div class="hint mt">Kho chỉ bị trừ khi invoice ở trạng thái <b>Đã chốt</b>.</div>`:''}
+  <h3 class="mt">Thanh toán</h3>
+  ${pays.length?`<div class="tbl-wrap"><table><thead><tr><th>Mã thu</th><th>Ngày</th><th class="r">Theo invoice</th><th class="r">Thực nhận</th><th class="r">VND</th></tr></thead><tbody>
+    ${pays.map(p=>`<tr><td>${esc(p.maThu)}</td><td>${dvn(p.ngay)}</td><td class="r num">${money(p.ttTheoInv,i.tienTe)}</td><td class="r num">${money(p.soTienNhan,p.tienNhan)}</td><td class="r num">${fmt0(p.vnd)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="muted">Chưa có thanh toán</div>'}
+  <div class="flex mt" style="justify-content:flex-end"><button class="btn primary" onclick="closeModal();S.draft.tt={ngay:today(),soInv:'${esc(so)}',ttTheoInv:'${N(i.conPhaiThu)||''}',tienNhan:'${esc(i.tienTe)}',soTienNhan:'',tyGia:'',ghiChu:''};go('payment')">${ic('cash')} Ghi thu tiền</button></div>`);
+}
+function submitGH(so){
+  const g=S.draft['gh_'+so], rows=(D().ctInvoice||[]).filter(r=>r.soInv===so);
+  const lines=rows.map(r=>({maDong:r.maDong, slGiao: (g.lines[r.maDong]!==undefined && g.lines[r.maDong]!=='')? num(g.lines[r.maDong]) : N(r.slGiao)}));
+  if(lines.some((l,ix)=>isNaN(l.slGiao)||l.slGiao>N(rows[ix].slInv))) return toast('SL giao không hợp lệ hoặc lớn hơn SL invoice', true);
+  save('giaoHang',{ngayGiao:g.ngay, lines}, ()=>{ delete S.draft['gh_'+so]; openInv(so); });
+}
+
+/* ---------------- 7. Thu tiền ---------------- */
+function pagePayment(){
+  const d=D(), f=draft('tt',()=>({ngay:today(), soInv:'', ttTheoInv:'', tienNhan:'PHP', soTienNhan:'', tyGia:'', ghiChu:''}));
+  const open=(d.invoices||[]).filter(i=>N(i.conPhaiThu)>0);
+  const inv=(d.invoices||[]).find(i=>i.soInv===f.soInv);
+  const vnd = N(num(f.soTienNhan)) * (f.tienNhan==='VND'?1:N(num(f.tyGia)));
+  const fee = inv && f.tienNhan===inv.tienTe ? N(num(f.ttTheoInv))-N(num(f.soTienNhan)) : null;
+  const recent=(d.thuTien||[]).slice(-20).reverse();
+  return header('Thu tiền', 'Thanh toán theo tiền invoice để trừ công nợ. Số thực nhận sau phí và tỷ giá để biết tiền VND về tài khoản.') + `
+  <div class="grid g2" style="grid-template-columns:1fr 1fr;align-items:start">
+  <div class="card"><h3>Ghi khoản thu</h3><div class="form">
+    <label class="f">Invoice<select class="in" onchange="setD('tt','soInv',this.value);const i=(D().invoices||[]).find(x=>x.soInv===this.value);if(i){setD('tt','tienNhan',i.tienTe);setD('tt','ttTheoInv',String(i.conPhaiThu));}render()">
+      <option value="">Chọn invoice còn nợ…</option>${open.map(i=>`<option value="${esc(i.soInv)}" ${i.soInv===f.soInv?'selected':''}>${esc(i.soInv)} · ${esc(i.khach)} · còn ${money(i.conPhaiThu,i.tienTe)}</option>`).join('')}
+      ${f.soInv && !open.find(i=>i.soInv===f.soInv)?`<option selected>${esc(f.soInv)}</option>`:''}</select></label>
+    <div class="row">
+      <label class="f">Ngày nhận<input type="date" class="in" value="${f.ngay}" onchange="setD('tt','ngay',this.value)"></label>
+      <label class="f">Thanh toán theo invoice ${inv?`<small>${esc(inv.tienTe)}</small>`:''}<input class="in num" inputmode="decimal" value="${esc(f.ttTheoInv)}" oninput="setD('tt','ttTheoInv',this.value);updTT()"></label>
+    </div><div class="row">
+      <label class="f">Nhận bằng<select class="in" onchange="setD('tt','tienNhan',this.value);render()">${optList(d.settings.tienTe,f.tienNhan)}</select></label>
+      <label class="f">Số thực nhận sau phí<input class="in num" inputmode="decimal" value="${esc(f.soTienNhan)}" oninput="setD('tt','soTienNhan',this.value);updTT()"></label>
+      <label class="f">Tỷ giá VND/1 ${esc(f.tienNhan)}<input class="in num" inputmode="decimal" value="${esc(f.tienNhan==='VND'?'1':f.tyGia)}" ${f.tienNhan==='VND'?'disabled':''} oninput="setD('tt','tyGia',this.value);updTT()"></label>
+    </div>
+    <label class="f">Mã ngân hàng / ghi chú<input class="in" value="${esc(f.ghiChu)}" oninput="setD('tt','ghiChu',this.value)"></label>
+    <div class="hint">VND về tài khoản: <span id="ttHint">${ttHint()}</span>. Một lần chuyển khoản trả nhiều invoice: ghi từng invoice một, cùng mã ngân hàng.</div>
+    <div class="flex" style="justify-content:flex-end"><button class="btn primary" data-save onclick="submitTT()">Ghi thu tiền</button></div>
+  </div></div>
+  <div class="card"><h3>Khoản thu gần đây</h3>
+    <div class="alerts" style="max-height:540px">${recent.length?recent.map(p=>`<div class="alert t-green"><div class="ic">₫</div><div><b>${esc(p.soInv)} · ${money(p.ttTheoInv,(d.invoices.find(i=>i.soInv===p.soInv)||{}).tienTe)}</b>
+      <span>${dvn(p.ngay)} · nhận ${money(p.soTienNhan,p.tienNhan)} · ${fmt0(p.vnd)} ₫${p.ghiChu?' · '+esc(p.ghiChu):''}</span></div></div>`).join(''):'<div class="empty">Chưa có khoản thu</div>'}</div></div>
+  </div>`;
+}
+function ttHint(){
+  const f=S.draft.tt, inv=(D().invoices||[]).find(i=>i.soInv===f.soInv);
+  const vnd=N(num(f.soTienNhan))*(f.tienNhan==='VND'?1:N(num(f.tyGia)));
+  const fee= inv && f.tienNhan===inv.tienTe ? N(num(f.ttTheoInv))-N(num(f.soTienNhan)) : 0;
+  return `<b class="num">${fmt0(vnd)} ₫</b>${fee>0&&N(num(f.soTienNhan))>0?` · phí ngân hàng ${money(fee,inv.tienTe)}`:''}`;
+}
+function updTT(){ const el=$('#ttHint'); if(el) el.innerHTML=ttHint(); }
+function submitTT(){
+  const f=S.draft.tt;
+  if(!f.soInv) return toast('Chọn invoice', true);
+  if(!(num(f.ttTheoInv)>0)) return toast('Nhập số tiền thanh toán theo invoice', true);
+  if(f.tienNhan!=='VND' && !(num(f.tyGia)>0)) return toast('Nhập tỷ giá VND', true);
+  save('addThuTien',{ngay:f.ngay, soInv:f.soInv, ttTheoInv:num(f.ttTheoInv), tienNhan:f.tienNhan, soTienNhan:num(f.soTienNhan)||0, tyGia:f.tienNhan==='VND'?1:num(f.tyGia), ghiChu:f.ghiChu}, ()=>{ delete S.draft.tt; });
+}
+
+/* ---------------- 8. Cài đặt ---------------- */
+function pageSettings(){
+  const c=S.cfg, d=S.data;
+  const mins=S.draft.mins=S.draft.mins||{};
+  return header('Cài đặt', 'Kết nối Google Sheet và các mức cảnh báo.') + `
+  <div class="grid g2" style="align-items:start">
+  <div class="card"><h3>Kết nối Google Sheet</h3><div class="form">
+    <label class="f">Link ứng dụng web Apps Script<input class="in" id="cfgUrl" value="${esc(c.url)}" placeholder="https://script.google.com/macros/s/…/exec"></label>
+    <label class="f">Mã PIN<input class="in" id="cfgPin" type="password" value="${esc(c.pin)}" inputmode="numeric"><small>Trùng với PIN trong Code.gs. Chỉ lưu trên trình duyệt này.</small></label>
+    <div class="flex"><button class="btn primary" data-save onclick="connect()">Kết nối</button>
+      ${c.url?`<button class="btn" onclick="S.cfg={url:'',pin:''};store.set('cfg',S.cfg);store.set('cache',null);S.data=null;S.demo=false;render()">Ngắt kết nối</button>`:''}
+      ${!c.url&&!S.demo?`<button class="btn ghost" onclick="startDemo()">Xem thử dữ liệu mẫu</button>`:''}</div>
+    ${d&&!S.demo?`<div class="hint">Đang kết nối: <b>${esc(d.spreadsheetName)}</b> · <a href="${esc(d.spreadsheetUrl)}" target="_blank" rel="noopener">Mở Google Sheet</a></div>`:''}
+  </div></div>
+  ${d?`<div class="card"><h3>Thêm sản phẩm mới</h3><div class="form">
+    <div class="row"><label class="f">Mã SP<input class="in" id="npMa" placeholder="P34"></label><label class="f">ĐVT chuẩn<input class="in" id="npDvt" placeholder="kg"></label></div>
+    <label class="f">Tên sản phẩm<input class="in" id="npTen"></label>
+    <div class="row"><label class="f">Nhóm<input class="in" id="npNhom" list="nhomList"></label><label class="f">Quy cách<input class="in" id="npQc" placeholder="1 kg/gói"></label><label class="f">ĐVT/thùng<input class="in num" id="npThung"></label></div>
+    <datalist id="nhomList">${[...new Set(products().map(p=>p.nhom))].map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
+    <div class="flex" style="justify-content:flex-end"><button class="btn" data-save onclick="save('addSanPham',{ma:$('#npMa').value,ten:$('#npTen').value,dvt:$('#npDvt').value,nhom:$('#npNhom').value,quyCach:$('#npQc').value,thung:num($('#npThung').value)})">Thêm sản phẩm</button></div>
+  </div></div>`:''}
+  </div>
+  ${d?`<div class="card mt"><h3>Mức tồn tối thiểu <small>để trống nếu không cần cảnh báo</small></h3>
+    <div class="tbl-wrap" style="max-height:520px"><table><thead><tr><th>Sản phẩm</th><th class="r">Tối thiểu VN</th><th class="r">Tối thiểu PH</th><th class="r">Thời gian hàng về (ngày)</th></tr></thead><tbody>
+    ${products().map(p=>`<tr><td class="pname"><b>${esc(p.ten)}</b><small>${esc(p.ma)} · ${esc(p.dvt)}</small></td>
+      ${['minVN','minPH','leadTime'].map(k=>`<td class="r"><input class="in num" style="max-width:110px;text-align:right" inputmode="decimal" value="${esc(mins[p.ma+'|'+k]??(p[k]===''||p[k]==null?'':p[k]))}" oninput="S.draft.mins['${p.ma}|${k}']=this.value;this.classList.add('dirty')"></td>`).join('')}</tr>`).join('')}
+    </tbody></table></div>
+    <div class="flex mt" style="justify-content:flex-end"><button class="btn primary" data-save onclick="saveMins()">Lưu mức tối thiểu</button></div></div>`:''}`;
+}
+function saveMins(){
+  const m=S.draft.mins||{}, rows={};
+  Object.entries(m).forEach(([k,v])=>{ const [ma,f]=k.split('|'); rows[ma]=rows[ma]||{ma}; rows[ma][f]= v===''? '' : num(v); });
+  const list=Object.values(rows); if(!list.length) return toast('Chưa có thay đổi');
+  save('saveDanhMuc',{rows:list}, ()=>{ S.draft.mins={}; });
+}
+async function connect(){
+  const url=$('#cfgUrl').value.trim(), pin=$('#cfgPin').value.trim();
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(url) && !/^http:\/\/localhost/.test(url)) return toast('Link phải có dạng https://script.google.com/macros/s/…/exec', true);
+  S.cfg={url,pin}; S.demo=false;
+  try{ await api('load'); store.set('cfg',S.cfg); toast('Đã kết nối '+(S.data.spreadsheetName||'')); go('home'); }
+  catch(e){ toast(e.message, true); }
+}
+
+/* ---------------- dữ liệu mẫu ---------------- */
+function startDemo(){ S.demo=true; S.data=demoData(); go('home'); }
+function demoData(){
+  const t=today(), add=(n)=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10);};
+  const P=[['P01','Matcha & Hojicha','Matcha VN 01 Ceremonial Grade','kg',''],['P02','Matcha & Hojicha','Matcha VN 02 Specialty Grade','kg',''],['P03','Matcha & Hojicha','Matcha VN 03 Culinary Grade','kg',''],
+    ['P06','Coffee','Robusta Phin','kg',''],['P08','Coffee','Fine Robusta Lam Dong','kg',''],['P09','Coffee','Signature Blend','kg',''],['P12','Premium Powder','Sea Salt Milk Foam Powder','kg',10],
+    ['P14','Premium Powder','Egg Cream Milk Foam Powder','kg',10],['P21','Sữa đặc','Southern Star Green Label 380g','hộp',24],['P24','Cocoa','Premium Cocoa — Cocoa01','kg',''],['P31','Ly & vật dụng','Waffle Cups 300ml','cái',144]];
+  const st={P01:[8,3,5,420000,90000,4,12,'',''],P02:[15,9,0,280000,60000,0,20,'',5],P03:[40,2,20,150000,30000,6,35,'','Thiếu ở PH'],P06:[120,35,60,120000,25000,0,90,40,''],P08:[30,4,0,190000,30000,0,25,10,'Thiếu ở PH'],
+    P09:[55,18,0,165000,30000,10,40,'',''],P12:[20,12,10,135000,20000,0,30,'',''],P14:[10,6,0,135000,20000,8,10,'','Bán vượt tồn'],P21:[240,96,0,22000,4000,48,300,'',''],P24:[25,10,0,210000,30000,0,15,'',''],P31:[1440,720,1440,1800,300,0,2000,500,'']};
+  const tonKho=P.map(([ma,nhom,ten,dvt])=>{const s=st[ma]; const tong=s[0]+s[1]+s[2]; return {ma,ten,nhom,dvt,vn:s[0],ph:s[1],dangDi:s[2],tong,daHua:s[5],khaDung:tong-s[5],minVN:s[7],minPH:ma==='P03'?25:(ma==='P08'?10:''),canhBao:s[8]==='Thiếu ở PH'?'Thiếu ở PH':(ma==='P14'?'Bán vượt tồn':''),daGiaoKy:s[6],ngayConBan:s[6]?Math.round(tong/(s[6]/30)):'',giaVon:s[3],cpChuyen:s[4],giaTri:s[0]*s[3]+(s[1]+s[2])*(s[3]+s[4])};});
+  tonKho.find(r=>r.ma==='P14').khaDung=-2; tonKho.find(r=>r.ma==='P14').daHua=18;
+  const giaTri=tonKho.reduce((s,r)=>s+r.giaTri,0);
+  const danhMuc=P.map(([ma,nhom,ten,dvt,thung])=>({ma,nhom,ten,dvt,thung,quyCach:dvt==='kg'?'1 kg/gói':'',trangThai:'Đang bán',minVN:st[ma][7],minPH:'',leadTime:''}));
+  const tonDauKy=[]; P.forEach(([ma],i)=>['VN','PH','Đang đi'].forEach(k=>tonDauKy.push({ma,kho:k,sl:i<9?st[ma][k==='VN'?0:k==='PH'?1:2]:'',giaVon:st[ma][3],hsd:ma==='P12'&&k==='PH'?add(25):(ma==='P01'&&k==='VN'?add(48):''),lo:ma==='P12'?'L0926':''})));
+  const invoices=[{soInv:'NICO-02122026-01',ngay:add(-6),khach:'Nico',tienTe:'PHP',tyGia:452,trangThai:'Đã chốt',hanTT:add(-1),tong:86500,daTT:40000,conPhaiThu:46500,quaHan:1},
+    {soInv:'NICO-07122026-01',ngay:add(-1),khach:'Nico',tienTe:'PHP',tyGia:450,trangThai:'Đã chốt',hanTT:add(13),tong:52800,daTT:0,conPhaiThu:52800,quaHan:0},
+    {soInv:'MNL-CAFE-1103',ngay:add(-35),khach:'Manila Café Co.',tienTe:'USD',tyGia:25400,trangThai:'Nợ cũ',hanTT:add(-5),tong:1850,daTT:1200,conPhaiThu:650,quaHan:5},
+    {soInv:'BEP-HCM-0412',ngay:add(-3),khach:'Bếp ăn Tân Bình',tienTe:'VND',tyGia:1,trangThai:'Đã chốt',hanTT:add(10),tong:18500000,daTT:18500000,conPhaiThu:0,quaHan:0}];
+  const ctInvoice=[{maDong:'NICO-07122026-01-1',soInv:'NICO-07122026-01',ma:'P14',kho:'PH',dvtInv:'Thùng',slInv:2,donGia:9000,slGiao:0,thanhTien:18000,slChuaGiao:20},
+    {maDong:'NICO-07122026-01-2',soInv:'NICO-07122026-01',ma:'P01',kho:'PH',dvtInv:'ĐVT chuẩn',slInv:4,donGia:8700,slGiao:0,thanhTien:34800,slChuaGiao:4}];
+  const chuyenKho=[{maDong:'CK-261201-01-1',maChuyen:'CK-261201-01',ngayGui:add(-7),ma:'P03',khoGui:'VN',khoNhan:'PH',slGui:20,slNhan:0,eta:add(6),vanDon:'HCM-MNL 4417',trangThai:'Đang đi',chiPhi:600000},
+    {maDong:'CK-261201-01-2',maChuyen:'CK-261201-01',ngayGui:add(-7),ma:'P06',khoGui:'VN',khoNhan:'PH',slGui:60,slNhan:0,eta:add(6),vanDon:'HCM-MNL 4417',trangThai:'Đang đi',chiPhi:1800000},
+    {maDong:'CK-261120-01-1',maChuyen:'CK-261120-01',ngayGui:add(-22),ma:'P31',khoGui:'Đang đi',khoNhan:'PH',slGui:1440,slNhan:0,eta:add(-2),vanDon:'CONT 88213',trangThai:'Đang đi',chiPhi:0},
+    {maDong:'CK-261105-01-1',maChuyen:'CK-261105-01',ngayGui:add(-33),ma:'P21',khoGui:'VN',khoNhan:'PH',slGui:96,slNhan:96,eta:add(-18),ngayNhan:add(-17),vanDon:'HCM-MNL 4302',trangThai:'Đã nhận',chiPhi:380000,haoHut:0}];
+  return { demo:true, serverTime:t+'T09:00:00', spreadsheetName:'Dữ liệu mẫu', settings:{ngayDauKy:'2026-12-08',soNgayTocDo:30,canhBaoHSD:60,
+      loaiPhieu:[{ten:'Nhập mua',dau:1},{ten:'Khách trả hàng',dau:1},{ten:'Kiểm kê tăng',dau:1},{ten:'Xuất mẫu',dau:-1},{ten:'Xuất dùng booth',dau:-1},{ten:'Hủy hỏng',dau:-1},{ten:'Kiểm kê giảm',dau:-1}],
+      kho:['VN','PH','Đang đi'],tienTe:['PHP','USD','VND'],ttInvoice:['Nháp','Đã chốt','Nợ cũ','Hủy'],ttChuyen:['Đang đi','Đã nhận','Đã đóng'],dvtInv:['ĐVT chuẩn','Thùng']},
+    tongQuan:{giaTriTon:giaTri,soCanhBao:3,dongDauKyThieu:6,dongDangDi:3,vndThucNhan:36580000,congNo:[{tienTe:'PHP',tong:139300,daTT:40000,conPhaiThu:99300,quaHan:46500},{tienTe:'USD',tong:1850,daTT:1200,conPhaiThu:650,quaHan:650},{tienTe:'VND',tong:18500000,daTT:18500000,conPhaiThu:0,quaHan:0}]},
+    danhMuc, tonKho, tonDauKy, invoices, ctInvoice, chuyenKho,
+    phieuKho:[{maPhieu:'PK-261208-01',ngay:add(0),loai:'Nhập mua',ma:'P06',kho:'VN',sl:50,giaVon:118000,slTangGiam:50,chungTu:'Rang xay Lâm Đồng'},{maPhieu:'PK-261208-02',ngay:add(0),loai:'Xuất dùng booth',ma:'P31',kho:'PH',sl:144,slTangGiam:-144,chungTu:'WBF'}],
+    thuTien:[{maThu:'TT-261205-01',ngay:add(-3),soInv:'NICO-02122026-01',ttTheoInv:40000,tienNhan:'PHP',soTienNhan:39650,tyGia:452,vnd:17921800,ghiChu:'VCB 8812'},{maThu:'TT-261206-01',ngay:add(-2),soInv:'BEP-HCM-0412',ttTheoInv:18500000,tienNhan:'VND',soTienNhan:18500000,tyGia:1,vnd:18500000}]
+  };
+}
+
+/* ---------------- khởi động ---------------- */
+(function init(){
+  const cache=store.get('cache',null);
+  if(S.cfg.url){
+    if(cache && cache.data) S.data=cache.data;   // hiện ngay số đã lưu, rồi tải mới
+    render(); load();
+  } else render();
+})();
+</script>
+</body>
+</html>
